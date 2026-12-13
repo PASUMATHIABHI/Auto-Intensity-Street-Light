@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "Abhisheik",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 50,
+      "left": -100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 20,
+      "left": 200,
+      "attrs": {
+        "color": "white"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r",
+      "top": 110,
+      "left": 200,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "ldr:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "uno:A0",
+      "green",
+      []
+    ],
+    [
+      "uno:9",
+      "r:1",
+      "gold",
+      []
+    ],
+    [
+      "r:2",
+      "led:A",
+      "gold",
+      []
+    ],
+    [
+      "led:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:1",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "uno:0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ]
+  ]
+}
